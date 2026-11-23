@@ -3114,11 +3114,8 @@ function renderPlaylistHtml(concert) {
         const venueMapWrap = mc.querySelector('.venue-map-wrap');
         const seatEl = document.createElement('div');
         seatEl.innerHTML = renderSeatMapHtml(c);
-        if (venueMapWrap && venueMapWrap.nextSibling) {
-          mc.insertBefore(seatEl.firstElementChild || seatEl, venueMapWrap.nextSibling);
-        } else if (venueMapWrap) {
-          mc.appendChild(seatEl.firstElementChild || seatEl);
-        }
+        // .venue-map-wrap bukan anak langsung #modalContent, jadi pakai after() (bukan mc.insertBefore)
+        if (venueMapWrap) venueMapWrap.after(seatEl.firstElementChild || seatEl);
       }
 
       // Inject Playlist setelah Spotify section
