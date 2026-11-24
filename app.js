@@ -1,4 +1,4 @@
-// Last auto-updated: 21 Nov 2026 21:00 WIB
+// Last auto-updated: 24 Nov 2026 15:00 WIB
 /* ============================================
    KonserIndo — Concert Data & App Logic
    Data: Tempo.co, Billboard, NME, Bandwagon Asia,
@@ -1920,6 +1920,28 @@ const CONCERTS = [
     confirmStatus: 'cancelled', hot: false,
     description: 'Fan meeting T.O.P (eks BIGBANG) dibatalkan promotor pada 10 September 2026, sembilan hari sebelum acara, dengan alasan "kondisi lokal". Informasi refund lewat platform tiket resmi.',
     sources: ["allkpop.com", "voi.id", "chosun.com"],
+  },
+  {
+    id: 'toto-jakarta-2027',
+    artist: 'TOTO',
+    tour: 'TOTO 50th Anniversary Tour 2027',
+    genre: 'rock', emoji: '🎸',
+    dates: ["2 April 2027"],
+    rawDate: new Date('2027-04-02'),
+    time: 'TBA',
+    venue: 'Beach City International Stadium',
+    city: 'Ancol, Jakarta Utara',
+    promotor: 'Color Asia Live',
+    ticketPlatform: 'TBA',
+    ticketUrl: 'https://www.list-concert-tour.web.id',
+    priceRange: 'TBA',
+    priceMin: 0, priceMax: 0,
+    ticketCategories: [
+      { name: 'Semua kategori', price: 'TBA' },
+    ],
+    confirmStatus: 'confirmed', hot: false,
+    description: "Band rock legendaris TOTO (Africa, Rosanna, Hold the Line) menggelar konser di Jakarta dalam rangkaian TOTO 50th Anniversary Tour 2027, menandai lima dekade sejak berdiri pada 1977. Jakarta menjadi bagian dari tur Asia pada Maret–April sebelum tur Eropa musim panas. Harga dan penjualan tiket belum diumumkan.",
+    sources: ["jpnn.com"],
   }
 
 ];
