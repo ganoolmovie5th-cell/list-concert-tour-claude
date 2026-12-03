@@ -1146,7 +1146,7 @@ const FeedbackForm = (() => {
         type:       type.charAt(0).toUpperCase() + type.slice(1),
         message:    message,
         sent_at:    new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
-        // Kirim base64 murni — template EmailJS tulis: <img src="data:image/jpeg;base64,{{photo_data}}" />
+        // Kirim base64 murni — template EmailJS tulis: <img alt="Foto lampiran pengirim" src="data:image/jpeg;base64,{{photo_data}}" />
         photo_data: photoData,
         has_photo:  photoData ? 'ya' : 'tidak',
       };
