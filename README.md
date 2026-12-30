@@ -78,3 +78,11 @@ Per 18 Nov 2026 enam sumber tidak mengembalikan data: JamBase dan tiket.com (HTT
 ## License
 
 MIT
+
+## QA
+
+```bash
+npm run test:e2e
+```
+
+Sitemap lists only `/` and `/privacy`. Redirect stubs (`/jadwal`, `/konser`, `/rumor`, `/about`, `/contact`) are noindex and excluded. `npm run test:e2e` runs against the live site (override with `BASE_URL`).

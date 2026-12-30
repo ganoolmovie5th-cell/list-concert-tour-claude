@@ -59,21 +59,21 @@ test.describe('Sitemap', () => {
     expect(text).toContain('<urlset');
   });
 
-  test('sitemap contains exactly 4 URLs', async ({ page }) => {
+  test('sitemap contains exactly 2 URLs', async ({ page }) => {
     const { text } = await fetchText(page, '/sitemap.xml');
     const locs = text.match(/<loc>/g);
-    // /about dan /contact sengaja dikeluarkan: keduanya stub redirect ber-noindex
-    expect(locs, 'Expected 4 <loc> entries in sitemap.xml').toHaveLength(4);
+    // Stub redirect (/jadwal /konser /rumor /about /contact) sengaja dikeluarkan
+    expect(locs, 'Expected 2 <loc> entries in sitemap.xml').toHaveLength(2);
   });
 
   test('sitemap includes all required canonical paths', async ({ page }) => {
     const { text } = await fetchText(page, '/sitemap.xml');
-    const required = ['/', '/jadwal', '/konser', '/rumor'];
+    const required = ['/', '/privacy'];
     for (const path of required) {
       expect(text, `sitemap.xml missing path: ${path}`).toContain(path);
     }
-    for (const path of ['/about', '/contact']) {
-      expect(text, `sitemap.xml must not list noindex stub: ${path}`).not.toContain(
+    for (const path of ['/jadwal', '/konser', '/rumor', '/about', '/contact']) {
+      expect(text, `sitemap.xml must not list redirect stub: ${path}`).not.toContain(
         `<loc>https://www.list-concert-tour.web.id${path}</loc>`,
       );
     }
